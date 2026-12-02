@@ -1,0 +1,91 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import { Button, Card, FormMessage, Input, Label, Select } from "@/components/ui";
+import type { Member } from "@/lib/auth";
+import { updateMember } from "./actions";
+
+const STATUS_STYLE = {
+  active: "bg-emerald-50 text-emerald-800",
+  paused: "bg-amber-50 text-amber-800",
+  left: "bg-slate-100 text-slate-600",
+} as const;
+
+export function MemberEditor({ member, isSelf }: { member: Member; isSelf: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [state, action, pending] = useActionState(updateMember, null);
+  const prefix = `m_${member.id}`;
+
+  return (
+    <Card className="p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate font-medium">
+            {member.full_name || "(no name yet)"}
+            {isSelf && <span className="ml-2 text-xs font-normal text-slate-500">you</span>}
+          </p>
+          <p className="truncate text-sm text-slate-500">{member.email}</p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {member.role === "admin" && (
+            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-800">
+              Admin
+            </span>
+          )}
+          <span className={`rounded-full px-2 py-0.5 text-xs font-medium capitalize ${STATUS_STYLE[member.status]}`}>
+            {member.status}
+          </span>
+          <Button variant="secondary" className="px-3 py-1.5" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            {open ? "Close" : "Edit"}
+          </Button>
+        </div>
+      </div>
+
+      {open && (
+        <form action={action} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+          <input type="hidden" name="id" value={member.id} />
+          <div>
+            <Label htmlFor={`${prefix}_name`}>Full name</Label>
+            <Input id={`${prefix}_name`} name="full_name" defaultValue={member.full_name} required />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <Label htmlFor={`${prefix}_role`}>Role</Label>
+              <Select id={`${prefix}_role`} name="role" defaultValue={member.role} disabled={isSelf}>
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+              </Select>
+              {isSelf && <input type="hidden" name="role" value={member.role} />}
+            </div>
+            <div>
+              <Label htmlFor={`${prefix}_status`}>Status</Label>
+              <Select id={`${prefix}_status`} name="status" defaultValue={member.status} disabled={isSelf}>
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+                <option value="left">Left</option>
+              </Select>
+              {isSelf && <input type="hidden" name="status" value={member.status} />}
+            </div>
+            <div>
+              <Label htmlFor={`${prefix}_date`}>Status from</Label>
+              <Input
+                id={`${prefix}_date`}
+                name="status_effective_on"
+                type="date"
+                defaultValue={member.status_effective_on}
+                required
+              />
+            </div>
+          </div>
+          {isSelf && (
+            <p className="text-xs text-slate-500">Another admin must change your own role or status.</p>
+          )}
+          <FormMessage state={state} />
+          <Button type="submit" disabled={pending}>
+            {pending ? "Saving…" : "Save changes"}
+          </Button>
+        </form>
+      )}
+    </Card>
+  );
+}
