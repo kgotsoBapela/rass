@@ -89,6 +89,11 @@ async function MemberDetail({ params }: { params: Promise<{ id: string }> }) {
           {member.email} · joined {formatDate(member.joined_on)} · <span className="capitalize">{member.status}</span>
           {member.left_on && ` on ${formatDate(member.left_on)}`}
         </p>
+        <p className="mt-1 text-sm">
+          <Link href={`/reports/members/${member.id}`} className="font-medium text-emerald-800 hover:underline">
+            Statement
+          </Link>
+        </p>
       </div>
 
       {cycle && progress && (

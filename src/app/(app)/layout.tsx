@@ -6,7 +6,7 @@ import { signOut } from "../(auth)/actions";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-slate-200 bg-white print:hidden">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3">
           <Link href="/" className="text-lg font-bold tracking-tight text-emerald-800">
             RASS-DC
@@ -16,7 +16,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 print:max-w-none print:p-0">{children}</main>
     </div>
   );
 }
@@ -33,6 +33,9 @@ async function UserNav() {
       </Link>
       <Link href="/expenses" className="font-medium text-slate-700 hover:text-slate-900">
         Expenses
+      </Link>
+      <Link href="/reports" className="font-medium text-slate-700 hover:text-slate-900">
+        Reports
       </Link>
       {me.role === "admin" && (
         <>

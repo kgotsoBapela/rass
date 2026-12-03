@@ -165,4 +165,5 @@ _Decisions 11–14 were defaults chosen during the Phase 2 build. Change any of 
 |---|---|
 | 1. Foundations | Done |
 | 2. Ledger, targets, milestones, refunds, dashboard | Done; needs testing against a real Supabase project |
-| 3. Reports (statements, CSV) | Next |
+| 3. Reports (statements, CSV) | Done: cycle and member statements (print / PDF / CSV), full ledger CSV |
+| 4. Pilot | Next |

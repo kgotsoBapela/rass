@@ -16,6 +16,9 @@ Group pool tracker for RASS-DC members. See [PLAN.md](PLAN.md) for the full plan
 6. **Delete a cycle** (bottom of the cycle page): removes it with its milestones and targets. Only possible while no payments are recorded against it.
 7. **Set a member's password** (Members → Edit → Set a new password): for when the reset email doesn't arrive. Give it to them privately. You can't set your own here; use "Forgot password".
 8. Member leaving: open them from **Members**, check the calculated **exit refund**, record it, and set their status to **Left**.
+9. **Reports:** a statement per cycle (every member's progress) and per member, each printable or saved as PDF from the browser's print dialog, or downloaded as CSV. **Download full ledger** gives every payment, expense and refund in one spreadsheet; its amount column adds up to the pool balance.
+
+Members see **Reports** too, but only their own statement.
 
 ## Tests
 
