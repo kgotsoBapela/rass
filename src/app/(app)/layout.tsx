@@ -24,14 +24,25 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 async function UserNav() {
   const me = await getCurrentMember();
   return (
-    <nav className="flex items-center gap-4 text-sm">
+    <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm">
       <Link href="/" className="font-medium text-slate-700 hover:text-slate-900">
         Home
       </Link>
+      <Link href="/payments" className="font-medium text-slate-700 hover:text-slate-900">
+        Payments
+      </Link>
+      <Link href="/expenses" className="font-medium text-slate-700 hover:text-slate-900">
+        Expenses
+      </Link>
       {me.role === "admin" && (
-        <Link href="/members" className="font-medium text-slate-700 hover:text-slate-900">
-          Members
-        </Link>
+        <>
+          <Link href="/members" className="font-medium text-slate-700 hover:text-slate-900">
+            Members
+          </Link>
+          <Link href="/cycles" className="font-medium text-slate-700 hover:text-slate-900">
+            Cycles
+          </Link>
+        </>
       )}
       <form action={signOut}>
         <button type="submit" className="font-medium text-slate-500 hover:text-slate-900">

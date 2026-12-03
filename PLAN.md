@@ -149,9 +149,20 @@ AuditLog           id, actor_id, action, entity, entity_id, before, after, at
 | 9 | Login | Email + password |
 | 10 | Expense approvals | Not at launch; phase 2 |
 
-### Still open (small, can be settled during build)
-- Percentages for milestones 2 and 3 (assumed 75% and 100%), and the actual dates for the first cycle.
-- Does a cycle repeat yearly with new targets, or is it one-off?
-- Does a paused member's target stay in the group target?
-- Should a leaver's shortfall against milestones be deducted from their refund?
-- Who the first admins are (names/emails) — needed at setup.
+| 11 | Milestone percentages | Admins set them per cycle (default 50 / 75 / 100); the last is always 100% |
+| 12 | Repeating cycles | Supported: admins create a new cycle with new targets whenever needed |
+| 13 | Paused member's target | Stays in the group target; paused members are never flagged "behind" |
+| 14 | Leaver's shortfall vs refund | Not deducted automatically; admin may change the amount, with a required note |
+
+_Decisions 11–14 were defaults chosen during the Phase 2 build. Change any of them if the group decides otherwise._
+
+### Still open
+- Who the first admins are (names/emails), and the first cycle's dates — needed at setup.
+
+## 12. Build status
+
+| Phase | Status |
+|---|---|
+| 1. Foundations | Done |
+| 2. Ledger, targets, milestones, refunds, dashboard | Done; needs testing against a real Supabase project |
+| 3. Reports (statements, CSV) | Next |

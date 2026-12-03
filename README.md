@@ -2,14 +2,36 @@
 
 Group pool tracker for RASS-DC members. See [PLAN.md](PLAN.md) for the full plan.
 
-**Phase 1 (this code):** sign-in with email + password, invites, password reset, members list, admin/member roles, member status (active / paused / left) with history, audit log.
+**Phase 1:** sign-in with email + password, invites, password reset, members list, admin/member roles, member status (active / paused / left) with history, audit log.
+
+**Phase 2:** cycles with 3 milestones, a personal target per member (group target = sum), payments and expenses with proof/receipt uploads, reversals instead of edits, exit refunds by share of contributions, and a dashboard showing each member's progress and the group's.
+
+## Using it (admins)
+
+1. **Cycles → New cycle:** name, start/end, and the 3 milestones (date + % of target; the last is 100%).
+2. Open the cycle and **set each member's target**.
+3. **Payments:** record each payment as it comes in (any amount), optionally with proof.
+4. **Expenses:** record spending with a receipt. Add categories under "Categories".
+5. Made a mistake? Use **Reverse** with a reason. Entries are never edited or deleted.
+6. **Delete a cycle** (bottom of the cycle page): removes it with its milestones and targets. Only possible while no payments are recorded against it.
+7. **Set a member's password** (Members → Edit → Set a new password): for when the reset email doesn't arrive. Give it to them privately. You can't set your own here; use "Forgot password".
+8. Member leaving: open them from **Members**, check the calculated **exit refund**, record it, and set their status to **Left**.
+
+## Tests
+
+```powershell
+npm test
+```
 
 Stack: Next.js 16 (App Router, TypeScript, Tailwind) + Supabase (Postgres, Auth, row-level security).
 
 ## Set up Supabase (once)
 
 1. Create a free project at supabase.com (region: Cape Town / `af-south-1` if offered).
-2. **SQL Editor** → paste and run [`supabase/migrations/0001_members_and_roles.sql`](supabase/migrations/0001_members_and_roles.sql).
+2. **SQL Editor** → paste and run, in order:
+   1. [`supabase/migrations/0001_members_and_roles.sql`](supabase/migrations/0001_members_and_roles.sql)
+   2. [`supabase/migrations/0002_ledger.sql`](supabase/migrations/0002_ledger.sql) (cycles, targets, payments, expenses, refunds, and the private `receipts` storage bucket)
+   3. [`supabase/migrations/0003_admin_tools.sql`](supabase/migrations/0003_admin_tools.sql) (delete a cycle, audit entry when an admin sets a password)
 3. **Authentication → Sign In / Providers**
    - Email: enabled.
    - **Allow new users to sign up: OFF** (members join by invite only).
@@ -56,4 +78,5 @@ Signups are off, so the first admin is created by hand:
 - Rows are never deleted. People who leave get status **Left** with a date.
 - The database refuses any change that would leave no active admin.
 - Every change to a member is written to `audit_log`.
-- `SUPABASE_SECRET_KEY` is only used server-side to send invites, after the caller is checked as an admin.
+- `SUPABASE_SECRET_KEY` is only used server-side to send invites and set passwords, after the caller is checked as an admin.
+- When an admin sets a password, `audit_log` records who did it, for whom and when (action `PASSWORD_SET`), never the password.

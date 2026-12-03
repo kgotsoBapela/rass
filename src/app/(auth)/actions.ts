@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/env";
 import type { FormState } from "@/components/ui";
+import { MIN_PASSWORD_LENGTH } from "@/lib/password";
 
-const MIN_PASSWORD_LENGTH = 10;
 
 function field(formData: FormData, name: string) {
   const value = formData.get(name);

@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Button, Card, FormMessage, Input, Label, Select } from "@/components/ui";
 import type { Member } from "@/lib/auth";
-import { updateMember } from "./actions";
+import { MIN_PASSWORD_LENGTH } from "@/lib/password";
+import { setMemberPassword, updateMember } from "./actions";
 
 const STATUS_STYLE = {
   active: "bg-emerald-50 text-emerald-800",
@@ -21,7 +23,9 @@ export function MemberEditor({ member, isSelf }: { member: Member; isSelf: boole
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate font-medium">
-            {member.full_name || "(no name yet)"}
+            <Link href={`/members/${member.id}`} className="hover:text-emerald-800 hover:underline">
+              {member.full_name || "(no name yet)"}
+            </Link>
             {isSelf && <span className="ml-2 text-xs font-normal text-slate-500">you</span>}
           </p>
           <p className="truncate text-sm text-slate-500">{member.email}</p>
@@ -86,6 +90,60 @@ export function MemberEditor({ member, isSelf }: { member: Member; isSelf: boole
           </Button>
         </form>
       )}
+
+      {open && !isSelf && <SetPassword member={member} />}
     </Card>
+  );
+}
+
+function SetPassword({ member }: { member: Member }) {
+  const [state, action, pending] = useActionState(setMemberPassword, null);
+  const [show, setShow] = useState(false);
+  const prefix = `pw_${member.id}`;
+
+  return (
+    <form action={action} className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+      <input type="hidden" name="id" value={member.id} />
+      <div>
+        <h3 className="text-sm font-semibold">Set a new password</h3>
+        <p className="text-xs text-slate-500">
+          For when the reset email doesn&apos;t arrive. Give the password to {member.full_name || "them"} privately.
+          The app doesn&apos;t keep it; the audit log only records that you changed it.
+        </p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div>
+          <Label htmlFor={`${prefix}_new`}>New password</Label>
+          <Input
+            id={`${prefix}_new`}
+            name="password"
+            type={show ? "text" : "password"}
+            autoComplete="new-password"
+            minLength={MIN_PASSWORD_LENGTH}
+            required
+          />
+        </div>
+        <div>
+          <Label htmlFor={`${prefix}_confirm`}>Type it again</Label>
+          <Input
+            id={`${prefix}_confirm`}
+            name="confirm"
+            type={show ? "text" : "password"}
+            autoComplete="new-password"
+            minLength={MIN_PASSWORD_LENGTH}
+            required
+          />
+        </div>
+      </div>
+      <label className="flex items-center gap-2 text-sm text-slate-600">
+        <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
+        Show password
+      </label>
+      <p className="text-xs text-slate-500">At least {MIN_PASSWORD_LENGTH} characters.</p>
+      <FormMessage state={state} />
+      <Button type="submit" variant="secondary" disabled={pending}>
+        {pending ? "Setting…" : "Set password"}
+      </Button>
+    </form>
   );
 }
