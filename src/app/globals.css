@@ -3,3 +3,61 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* Home splash: faint diagonal "race number" stripes for texture behind the total. */
+.splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgb(255 255 255 / 0.035) 0 2px,
+    transparent 2px 14px
+  );
+  mask-image: linear-gradient(to left, black, transparent 70%);
+}
+.splash > * {
+  position: relative;
+}
+
+/* Progress bars fill in from zero when the page first shows. */
+.bar-grow {
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  @starting-style {
+    width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-grow {
+    transition: none;
+  }
+}
+
+/* Team kit jersey: grey ghost underneath, colour revealed from the hem up. */
+.jersey-ghost {
+  filter: grayscale(1) brightness(0.55);
+  opacity: 0.55;
+}
+.jersey-fill {
+  clip-path: inset(var(--jersey-top) 0 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  @starting-style {
+    clip-path: inset(var(--jersey-hem) 0 0 0);
+  }
+}
+.jersey-level {
+  top: var(--jersey-top);
+  transition: top 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  @starting-style {
+    top: var(--jersey-hem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jersey-fill,
+  .jersey-level {
+    transition: none;
+  }
+}

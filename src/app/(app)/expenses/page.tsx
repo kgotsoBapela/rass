@@ -5,6 +5,7 @@ import { ReceiptLink, formatDate } from "@/components/format";
 import { ReverseButton } from "@/components/reverse-button";
 import { getCurrentMember } from "@/lib/auth";
 import { METHOD_LABEL, getPoolBalance, listCategories, reversedIds, type Expense } from "@/lib/data";
+import { poolShare, shareOf } from "@/lib/groups";
 import { formatRand } from "@/lib/money";
 import { todayInSA } from "@/lib/progress";
 import { createClient } from "@/lib/supabase/server";
@@ -40,17 +41,20 @@ async function Expenses() {
   const list = (data ?? []) as unknown as Expense[];
   const reversed = reversedIds(list);
   const total = list.reduce((s, e) => s + Number(e.amount_cents), 0);
+  // Riders see the team's money as percentages only; admins see rands.
+  const share = poolShare(pool, total);
+  const amount = (cents: number) => (isAdmin ? formatRand(cents) : `${shareOf(cents, share.base)}%`);
 
   return (
     <>
       <div className="grid grid-cols-2 gap-3">
         <Card className="p-4">
-          <p className="text-sm text-slate-500">Pool balance</p>
-          <p className="text-xl font-semibold">{formatRand(pool)}</p>
+          <p className="text-sm text-slate-500">{isAdmin ? "Pool balance" : "Still in the pool"}</p>
+          <p className="text-xl font-semibold">{isAdmin ? formatRand(pool) : `${share.poolPct}%`}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-sm text-slate-500">Spent (shown below)</p>
-          <p className="text-xl font-semibold">{formatRand(total)}</p>
+          <p className="text-sm text-slate-500">{isAdmin ? "Spent (shown below)" : "Spent so far"}</p>
+          <p className="text-xl font-semibold">{isAdmin ? formatRand(total) : `${share.spentPct}%`}</p>
         </Card>
       </div>
 
@@ -67,6 +71,9 @@ async function Expenses() {
       )}
 
       <section className="space-y-2">
+        {!isAdmin && list.length > 0 && (
+          <p className="text-xs text-slate-500">Each expense is shown as a share of the team&apos;s money.</p>
+        )}
         {list.length === 0 && <Card className="text-sm text-slate-600">No expenses recorded yet.</Card>}
         {list.map((e) => {
           const isReversal = e.reverses_id !== null;
@@ -88,7 +95,7 @@ async function Expenses() {
                   </div>
                 </div>
                 <p className={`shrink-0 font-semibold ${e.amount_cents < 0 ? "text-red-700" : ""}`}>
-                  {formatRand(Number(e.amount_cents))}
+                  {amount(Number(e.amount_cents))}
                 </p>
               </div>
             </Card>

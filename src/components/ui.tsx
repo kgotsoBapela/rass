@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { Logo } from "./logo";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
@@ -72,7 +73,9 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
   return (
     <main className="flex min-h-full flex-1 items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-sm">
-        <p className="mb-6 text-center text-lg font-bold tracking-tight text-emerald-800">RASS-DC</p>
+        <div className="mb-6 flex justify-center">
+          <Logo className="h-28 w-auto" priority />
+        </div>
         <Card>
           <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
