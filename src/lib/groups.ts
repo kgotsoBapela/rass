@@ -67,3 +67,10 @@ export function shareOf(cents: number, baseCents: number): number {
   if (baseCents <= 0) return 0;
   return Math.round((cents / baseCents) * 1000) / 10;
 }
+
+export type GroupKey = (typeof PLANNED_GROUPS)[number]["key"];
+
+/** Which planned group a cycle is, by its name, so it gets that group's artwork. */
+export function groupKind(name: string): GroupKey | null {
+  return PLANNED_GROUPS.find((g) => g.match.test(name))?.key ?? null;
+}

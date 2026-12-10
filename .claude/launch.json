@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "rass-dc", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 }
+    { "name": "rass-dc", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000 },
+    { "name": "rass-dc-prod", "runtimeExecutable": "npx", "runtimeArgs": ["next", "start", "-p", "3002"], "port": 3002 }
   ]
 }

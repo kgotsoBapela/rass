@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Expenses" };
 export default function ExpensesPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Expenses</h1>
+      <h1 className="font-display text-3xl font-extrabold">Expenses</h1>
       <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
         <Expenses />
       </Suspense>

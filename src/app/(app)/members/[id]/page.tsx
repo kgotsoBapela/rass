@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Member" };
 export default function MemberPage({ params }: PageProps<"/members/[id]">) {
   return (
     <div className="space-y-6">
-      <Link href="/members" className="text-sm font-medium text-emerald-800 hover:underline">
+      <Link href="/members" className="text-sm font-medium text-peloton-800 hover:underline">
         ← All members
       </Link>
       <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
@@ -84,13 +84,13 @@ async function MemberDetail({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <div>
-        <h1 className="text-2xl font-semibold">{member.full_name || member.email}</h1>
+        <h1 className="font-display text-3xl font-extrabold">{member.full_name || member.email}</h1>
         <p className="text-sm text-slate-500">
           {member.email} · joined {formatDate(member.joined_on)} · <span className="capitalize">{member.status}</span>
           {member.left_on && ` on ${formatDate(member.left_on)}`}
         </p>
         <p className="mt-1 text-sm">
-          <Link href={`/reports/members/${member.id}`} className="font-medium text-emerald-800 hover:underline">
+          <Link href={`/reports/members/${member.id}`} className="font-medium text-peloton-800 hover:underline">
             Statement
           </Link>
         </p>
@@ -105,13 +105,13 @@ async function MemberDetail({ params }: { params: Promise<{ id: string }> }) {
           {progress.status === "no_target" ? (
             <p className="mt-2 text-sm text-slate-600">
               No target set.{" "}
-              <Link href={`/cycles/${cycle.id}`} className="font-medium text-emerald-800 hover:underline">
+              <Link href={`/cycles/${cycle.id}`} className="font-medium text-peloton-800 hover:underline">
                 Set targets
               </Link>
             </p>
           ) : (
             <div className="mt-3 space-y-2">
-              <ProgressBar pct={progress.pctPaid} tone={progress.status === "behind" ? "amber" : "emerald"} />
+              <ProgressBar pct={progress.pctPaid} tone={progress.status === "behind" ? "amber" : "heat"} />
               <p className="text-sm text-slate-700">
                 {formatRand(progress.paidCents)} of {formatRand(progress.targetCents)} · {formatRand(progress.remainingCents)} left
               </p>

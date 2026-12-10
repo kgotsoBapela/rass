@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { combineStatus, isKitGroup, missingPlannedGroups, openCycles, pctOf, poolShare, shareOf } from "./groups.ts";
+import { combineStatus, groupKind, isKitGroup, missingPlannedGroups, openCycles, pctOf, poolShare, shareOf } from "./groups.ts";
 
 test("missingPlannedGroups matches cycle names loosely", () => {
   assert.deepEqual(missingPlannedGroups(["Team entry 2027"]).map((g) => g.key), ["food", "kit"]);
@@ -51,4 +51,12 @@ test("shareOf gives one-decimal percentages", () => {
   assert.equal(shareOf(320, 10000), 3.2);
   assert.equal(shareOf(1, 0), 0);
   assert.equal(shareOf(-500, 10000), -5);
+});
+
+test("groupKind picks the artwork for each group", () => {
+  assert.equal(groupKind("Team entry"), "entry");
+  assert.equal(groupKind("Double Century tickets"), "entry");
+  assert.equal(groupKind("Food"), "food");
+  assert.equal(groupKind("Team kit"), "kit");
+  assert.equal(groupKind("Accommodation"), null);
 });

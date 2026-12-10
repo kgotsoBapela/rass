@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Cycle statement" };
 export default function CycleStatementPage({ params }: PageProps<"/reports/cycles/[id]">) {
   return (
     <div className="space-y-6">
-      <Link href="/reports" className="text-sm font-medium text-emerald-800 hover:underline print:hidden">
+      <Link href="/reports" className="text-sm font-medium text-peloton-800 hover:underline print:hidden">
         ← Reports
       </Link>
       <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
@@ -45,7 +45,7 @@ async function Statement({ params }: { params: Promise<{ id: string }> }) {
     <>
       <div className="space-y-1">
         <p className="text-sm text-slate-500">RASS-DC cycle statement</p>
-        <h1 className="text-2xl font-semibold">{cycle.name}</h1>
+        <h1 className="font-display text-3xl font-extrabold">{cycle.name}</h1>
         <p className="text-sm text-slate-600">
           {formatDate(cycle.starts_on)} – {formatDate(cycle.ends_on)} · as at {formatDate(today)}
         </p>

@@ -15,7 +15,7 @@ export default function LoginPage() {
       </Suspense>
       <LoginForm />
       <p className="mt-4 text-center text-sm">
-        <Link href="/forgot-password" className="font-medium text-emerald-800 hover:underline">
+        <Link href="/forgot-password" className="font-medium text-peloton-800 hover:underline">
           Forgot your password?
         </Link>
       </p>

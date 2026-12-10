@@ -1,24 +1,64 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+/*
+ * RASS design tokens, taken from the team's own artwork:
+ * - peloton: the periwinkle shadow of the RASS logo, the main brand colour
+ * - chamois: the cream of the logo letters, used for raised surfaces
+ * - fog: the cool background everything sits on
+ * - ink: the navy-black at the hem of the jersey, for text and the splash
+ * - heat: the jersey's dye run (lavender to pink to sun yellow), used only
+ *   for progress, so a bar visibly warms up as it nears its target
+ */
+@theme {
+  --color-peloton-50: #f1f2f8;
+  --color-peloton-100: #e3e5f0;
+  --color-peloton-200: #c9cce0;
+  --color-peloton-300: #a8adcb;
+  --color-peloton-400: #8388af;
+  --color-peloton-500: #6a7198;
+  --color-peloton-600: #565d85;
+  --color-peloton-700: #474d72;
+  --color-peloton-800: #3a3f5e;
+  --color-peloton-900: #2c3049;
+  --color-peloton-950: #1c1f33;
+
+  --color-chamois: #e0d9be;
+  --color-paper: #fffdf6;
+  --color-fog: #eceef6;
+  --color-ink: #1b1f38;
+
+  --color-heat-cool: #8a8fc0;
+  --color-heat-pink: #ec4f80;
+  --color-heat-sun: #f6c445;
 }
 
-/* Home splash: faint diagonal "race number" stripes for texture behind the total. */
-.splash::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgb(255 255 255 / 0.035) 0 2px,
-    transparent 2px 14px
-  );
-  mask-image: linear-gradient(to left, black, transparent 70%);
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), system-ui, sans-serif;
 }
-.splash > * {
-  position: relative;
+
+/* Display type: Bricolage Grotesque, narrowed and heavy, echoing the logo's bulk. */
+.font-display {
+  font-variation-settings: "wdth" 80, "opsz" 72;
+  letter-spacing: -0.02em;
+}
+
+/*
+ * Heat fill for progress bars. The gradient is sized to the whole track, not
+ * the filled part, so a bar at 20% is still cool lavender and only a bar near
+ * 100% reaches the yellow. Set --pct on the fill element (0..100).
+ */
+.heat {
+  background-color: var(--color-heat-cool);
+  background-image: linear-gradient(
+    90deg,
+    var(--color-heat-cool) 0%,
+    #b585c9 32%,
+    var(--color-heat-pink) 62%,
+    #f38a43 84%,
+    var(--color-heat-sun) 100%
+  );
+  background-size: calc(10000% / max(var(--pct, 100), 1)) 100%;
 }
 
 /* Progress bars fill in from zero when the page first shows. */
@@ -35,29 +75,58 @@
   }
 }
 
-/* Team kit jersey: grey ghost underneath, colour revealed from the hem up. */
-.jersey-ghost {
-  filter: grayscale(1) brightness(0.55);
-  opacity: 0.55;
+/* Group artwork: dim copy underneath, lit copy revealed from the bottom up. */
+.art-ghost {
+  filter: grayscale(1) brightness(0.6);
+  opacity: 0.45;
 }
-.jersey-fill {
-  clip-path: inset(var(--jersey-top) 0 0 0);
+.art-fill {
+  clip-path: inset(var(--art-top) 0 0 0);
   transition: clip-path 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   @starting-style {
-    clip-path: inset(var(--jersey-hem) 0 0 0);
+    clip-path: inset(var(--art-start) 0 0 0);
   }
 }
-.jersey-level {
-  top: var(--jersey-top);
+.art-level {
+  top: var(--art-top);
   transition: top 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   @starting-style {
-    top: var(--jersey-hem);
+    top: var(--art-start);
   }
+}
+/* One-colour icons fill with the jersey's heat, cool at the bottom, hot at the top. */
+.art-heat-up {
+  background-image: linear-gradient(
+    to top,
+    var(--color-heat-cool) 0%,
+    #b585c9 30%,
+    var(--color-heat-pink) 58%,
+    #f38a43 80%,
+    var(--color-heat-sun) 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jersey-fill,
-  .jersey-level {
+  .art-fill,
+  .art-level {
     transition: none;
+  }
+}
+
+/* Stage profile: the "you are here" marker drops in once the road has filled. */
+.profile-marker {
+  animation: marker-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes marker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-marker {
+    animation: none;
   }
 }

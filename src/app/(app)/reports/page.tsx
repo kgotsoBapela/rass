@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Reports" };
 export default function ReportsPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Reports</h1>
+      <h1 className="font-display text-3xl font-extrabold">Reports</h1>
       <Suspense fallback={<Card className="h-40 animate-pulse">{null}</Card>}>
         <Reports />
       </Suspense>
@@ -19,7 +19,7 @@ export default function ReportsPage() {
   );
 }
 
-const linkCls = "font-medium text-emerald-800 hover:underline";
+const linkCls = "font-medium text-peloton-800 hover:underline";
 
 async function Reports() {
   const me = await getCurrentMember();

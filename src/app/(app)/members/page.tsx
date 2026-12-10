@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Members" };
 export default function MembersPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Members</h1>
+      <h1 className="font-display text-3xl font-extrabold">Members</h1>
       <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
         <MembersAdmin />
       </Suspense>

@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Statement" };
 export default function MemberStatementPage({ params }: PageProps<"/reports/members/[id]">) {
   return (
     <div className="space-y-6">
-      <Link href="/reports" className="text-sm font-medium text-emerald-800 hover:underline print:hidden">
+      <Link href="/reports" className="text-sm font-medium text-peloton-800 hover:underline print:hidden">
         ← Reports
       </Link>
       <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
@@ -35,7 +35,7 @@ async function Statement({ params }: { params: Promise<{ id: string }> }) {
     <>
       <div className="space-y-1">
         <p className="text-sm text-slate-500">RASS-DC member statement</p>
-        <h1 className="text-2xl font-semibold">{memberName(member)}</h1>
+        <h1 className="font-display text-3xl font-extrabold">{memberName(member)}</h1>
         <p className="text-sm text-slate-600">
           {member.email} · joined {formatDate(member.joined_on)} · <span className="capitalize">{member.status}</span>
           {member.left_on && ` on ${formatDate(member.left_on)}`} · as at {formatDate(today)}

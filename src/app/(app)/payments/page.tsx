@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Payments" };
 export default function PaymentsPage({ searchParams }: PageProps<"/payments">) {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Payments</h1>
+      <h1 className="font-display text-3xl font-extrabold">Payments</h1>
       <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
         <Payments searchParams={searchParams} />
       </Suspense>
@@ -36,7 +36,7 @@ async function Payments({ searchParams }: { searchParams: Promise<Record<string,
       <Card className="text-sm text-slate-600">
         No cycle has been set up yet.{" "}
         {isAdmin && (
-          <Link href="/cycles" className="font-medium text-emerald-800 hover:underline">
+          <Link href="/cycles" className="font-medium text-peloton-800 hover:underline">
             Create one
           </Link>
         )}
@@ -73,7 +73,7 @@ async function Payments({ searchParams }: { searchParams: Promise<Record<string,
             <Link
               key={c.id}
               href={`/payments?cycle=${c.id}`}
-              className={`rounded-full px-3 py-1 font-medium ${c.id === cycle.id ? "bg-emerald-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200"}`}
+              className={`rounded-full px-3 py-1 font-medium ${c.id === cycle.id ? "bg-peloton-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200"}`}
             >
               {c.name}
             </Link>

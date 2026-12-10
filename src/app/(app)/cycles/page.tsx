@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Cycles" };
 export default function CyclesPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Cycles</h1>
+      <h1 className="font-display text-3xl font-extrabold">Cycles</h1>
       <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
         <CyclesAdmin />
       </Suspense>
@@ -35,7 +35,7 @@ async function CyclesAdmin() {
             const state = today < c.starts_on ? "Upcoming" : today > c.ends_on ? "Ended" : "Running";
             return (
               <Link key={c.id} href={`/cycles/${c.id}`} className="block">
-                <Card className="p-4 transition-colors hover:border-emerald-300">
+                <Card className="p-4 transition-colors hover:border-peloton-300">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="font-medium">{c.name}</p>

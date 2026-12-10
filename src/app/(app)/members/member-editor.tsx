@@ -8,7 +8,7 @@ import { MIN_PASSWORD_LENGTH } from "@/lib/password";
 import { setMemberPassword, updateMember } from "./actions";
 
 const STATUS_STYLE = {
-  active: "bg-emerald-50 text-emerald-800",
+  active: "bg-peloton-50 text-peloton-800",
   paused: "bg-amber-50 text-amber-800",
   left: "bg-slate-100 text-slate-600",
 } as const;
@@ -23,7 +23,7 @@ export function MemberEditor({ member, isSelf }: { member: Member; isSelf: boole
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate font-medium">
-            <Link href={`/members/${member.id}`} className="hover:text-emerald-800 hover:underline">
+            <Link href={`/members/${member.id}`} className="hover:text-peloton-800 hover:underline">
               {member.full_name || "(no name yet)"}
             </Link>
             {isSelf && <span className="ml-2 text-xs font-normal text-slate-500">you</span>}
