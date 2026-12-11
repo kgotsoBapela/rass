@@ -18,6 +18,8 @@ const body = Instrument_Sans({
 export const metadata: Metadata = {
   title: { default: "RASS-DC", template: "%s · RASS-DC" },
   description: "Group pool tracker for RASS-DC members",
+  applicationName: "RASS-DC",
+  appleWebApp: { capable: true, title: "RASS-DC", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { combineStatus, groupKind, isKitGroup, missingPlannedGroups, openCycles, pctOf, poolShare, shareOf } from "./groups.ts";
 
 test("missingPlannedGroups matches cycle names loosely", () => {
-  assert.deepEqual(missingPlannedGroups(["Team entry 2027"]).map((g) => g.key), ["food", "kit"]);
-  assert.deepEqual(missingPlannedGroups(["Race tickets", "FOOD", "Kit order"]).map((g) => g.key), []);
-  assert.deepEqual(missingPlannedGroups(["Kitchen"]).map((g) => g.key), ["entry", "food", "kit"]);
-  assert.equal(missingPlannedGroups([]).length, 3);
+  assert.deepEqual(missingPlannedGroups(["Team entry 2027"]).map((g) => g.key), ["food", "kit", "stay"]);
+  assert.deepEqual(missingPlannedGroups(["Race tickets", "FOOD", "Kit order", "Accommodation"]).map((g) => g.key), []);
+  assert.deepEqual(missingPlannedGroups(["Kitchen"]).map((g) => g.key), ["entry", "food", "kit", "stay"]);
+  assert.equal(missingPlannedGroups([]).length, 4);
 });
 
 test("pctOf rounds down and stays within 0..100", () => {
@@ -58,5 +58,7 @@ test("groupKind picks the artwork for each group", () => {
   assert.equal(groupKind("Double Century tickets"), "entry");
   assert.equal(groupKind("Food"), "food");
   assert.equal(groupKind("Team kit"), "kit");
-  assert.equal(groupKind("Accommodation"), null);
+  assert.equal(groupKind("Accommodation"), "stay");
+  assert.equal(groupKind("Accomodation Durban"), "stay");
+  assert.equal(groupKind("Water bottles"), null);
 });

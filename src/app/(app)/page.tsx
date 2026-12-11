@@ -13,8 +13,8 @@ import { createClient } from "@/lib/supabase/server";
 
 /*
  * Home: a splash with the whole team's contribution, then one small card per
- * group (Team entry, Food, Team kit), each with its own progress bar. The
- * Team entry, Food and Team kit cards show their artwork filling up as they get paid.
+ * group (Team entry, Food, Team kit, Accommodation), each with its own progress bar. The
+ * Team entry, Food, Team kit and Accommodation cards show their artwork filling up as they get paid.
  *
  * Design decisions:
  * - A "group" is a cycle. Each has its own target per rider and its own 3
@@ -37,8 +37,8 @@ function HomeSkeleton() {
   return (
     <div className="space-y-5" aria-busy="true" aria-label="Loading">
       <div className="h-72 animate-pulse rounded-[1.75rem] bg-ink/90" />
-      <div className="grid gap-3 sm:grid-cols-3">
-        {[0, 1, 2].map((i) => (
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
           <Card key={i} className="h-36 animate-pulse">
             {null}
           </Card>
@@ -135,7 +135,7 @@ async function Dashboard() {
         <h2 id="groups-heading" className="font-display text-xl font-extrabold">
           What we&apos;re saving for
         </h2>
-        <ul className="grid gap-3 @2xl:grid-cols-3">
+        <ul className="grid gap-3 @xl:grid-cols-2 @5xl:grid-cols-4">
           {groups.map((g, i) => (
             <GroupCard key={g.cycle.id} group={g} tone={toneFor(i)} isAdmin={isAdmin} today={today} />
           ))}
@@ -475,7 +475,7 @@ function GroupCard({
   );
 }
 
-/** A planned group (Team entry, Food, Team kit) that hasn't been created as a cycle yet. */
+/** A planned group (Team entry, Food, Team kit, Accommodation) that hasn't been created as a cycle yet. */
 function PlannedGroup({ label, isAdmin, kind }: { label: string; isAdmin: boolean; kind: GroupKey }) {
   return (
     <li className="flex flex-col justify-between gap-3 rounded-2xl border-2 border-dashed border-peloton-200 p-4 text-sm">

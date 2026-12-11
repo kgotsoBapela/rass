@@ -9,17 +9,19 @@ import type { GroupKey } from "@/lib/groups";
  *
  * - kit:   the team jersey, its own colours rising from hem to collar
  * - entry: the Double Century logo, its own colours rising on navy
+ * - stay:  the accommodation photo, filling the whole panel
  * - food:  a one-colour icon, so it fills with the jersey's heat colours
  *          instead (cool at the bottom, sun yellow at the top)
  *
  * top/bottom: where the artwork starts and ends, as % of the panel height,
  * so 0% sits at its lowest edge and 100% reaches its highest.
  */
-type Art = { src: string; panel: string; inset: string; top: number; bottom: number; mode: "reveal" | "heat" };
+type Art = { src: string; panel: string; inset: string; top: number; bottom: number; mode: "reveal" | "heat"; fit?: "contain" | "cover" };
 
 const ART: Record<GroupKey, Art> = {
   kit: { src: "/team-kit.webp", panel: "bg-[#2b2b2b]", inset: "inset-0", top: 4, bottom: 95, mode: "reveal" },
   entry: { src: "/group-entry.png", panel: "bg-ink", inset: "inset-[9%]", top: 12, bottom: 88, mode: "reveal" },
+  stay: { src: "/group-accommodation.webp", panel: "bg-ink", inset: "inset-0", top: 0, bottom: 100, mode: "reveal", fit: "cover" },
   food: { src: "/group-food.png", panel: "bg-ink", inset: "inset-[12%]", top: 13, bottom: 87, mode: "heat" },
 };
 
@@ -40,11 +42,11 @@ export function GroupArt({ kind, pct, caption }: { kind: GroupKey; pct: number; 
       {a.mode === "reveal" ? (
         <>
           <div className={`absolute ${a.inset}`}>
-            <Image src={a.src} alt="" fill sizes="(min-width: 768px) 240px, 90vw" className="art-ghost object-contain" />
+            <Image src={a.src} alt="" fill sizes="(min-width: 768px) 240px, 90vw" className={`art-ghost ${a.fit === "cover" ? "object-cover" : "object-contain"}`} />
           </div>
           <div className={`art-fill absolute inset-0`}>
             <div className={`absolute ${a.inset}`}>
-              <Image src={a.src} alt="" fill sizes="(min-width: 768px) 240px, 90vw" className="object-contain" />
+              <Image src={a.src} alt="" fill sizes="(min-width: 768px) 240px, 90vw" className={a.fit === "cover" ? "object-cover" : "object-contain"} />
             </div>
           </div>
         </>

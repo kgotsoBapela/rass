@@ -4,7 +4,7 @@
 import type { ProgressStatus } from "./progress.ts";
 
 /**
- * The three groups the team plans to save for. A cycle counts as one of them
+ * The groups the team plans to save for. A cycle counts as one of them
  * when its name matches. Groups not set up yet are shown as placeholders so
  * riders can see what's coming; admins get a link to create them.
  */
@@ -12,6 +12,7 @@ export const PLANNED_GROUPS = [
   { key: "entry", label: "Team entry", match: /entry|ticket/i },
   { key: "food", label: "Food", match: /food/i },
   { key: "kit", label: "Team kit", match: /\bkit\b/i },
+  { key: "stay", label: "Accommodation", match: /acc?omm?odation|lodging|\bstay\b/i },
 ] as const;
 
 export function missingPlannedGroups(cycleNames: string[]) {
