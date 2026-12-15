@@ -6,6 +6,7 @@ import { signOut } from "../(auth)/actions";
 
 const RIDER_LINKS = [
   { href: "/", label: "Home" },
+  { href: "/races", label: "Races" },
   { href: "/payments", label: "Payments" },
   { href: "/expenses", label: "Expenses" },
   { href: "/reports", label: "Reports" },

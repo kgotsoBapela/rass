@@ -7,7 +7,8 @@ import {
 } from "@/lib/env";
 
 // Pages reachable without being signed in.
-const PUBLIC_PATHS = ["/login", "/forgot-password", "/auth/confirm", "/setup"];
+// /api/cron checks its own secret instead of a sign-in.
+const PUBLIC_PATHS = ["/login", "/forgot-password", "/auth/confirm", "/setup", "/api/cron"];
 
 function isPublic(pathname: string) {
   return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -58,6 +59,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

@@ -10,6 +10,7 @@ import type { GroupKey } from "@/lib/groups";
 import { formatRand } from "@/lib/money";
 import { computeProgress, todayInSA, type Progress } from "@/lib/progress";
 import { createClient } from "@/lib/supabase/server";
+import { RaceSummary } from "./race-summary";
 
 /*
  * Home: a splash with the whole team's contribution, then one small card per
@@ -85,6 +86,7 @@ async function Dashboard() {
             </Link>
           )}
         </Card>
+        <RaceSummary />
       </div>
     );
   }
@@ -144,6 +146,10 @@ async function Dashboard() {
           ))}
         </ul>
       </section>
+
+      <Suspense fallback={<Card className="h-64 animate-pulse">{null}</Card>}>
+        <RaceSummary />
+      </Suspense>
 
       {isAdmin && <Riders members={members} groups={groups} today={today} />}
 
@@ -526,7 +532,7 @@ function Riders({ members, groups, today }: { members: Member[]; groups: Group[]
   return (
     <Card>
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-base font-semibold">Riders</h2>
+        <h2 className="text-base font-semibold">Rider payments</h2>
         <span className="text-xs text-slate-500">{behind} behind · all groups · admins only</span>
       </div>
       <ul className="mt-2 divide-y divide-slate-100">

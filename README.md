@@ -35,6 +35,9 @@ Stack: Next.js 16 (App Router, TypeScript, Tailwind) + Supabase (Postgres, Auth,
    1. [`supabase/migrations/0001_members_and_roles.sql`](supabase/migrations/0001_members_and_roles.sql)
    2. [`supabase/migrations/0002_ledger.sql`](supabase/migrations/0002_ledger.sql) (cycles, targets, payments, expenses, refunds, and the private `receipts` storage bucket)
    3. [`supabase/migrations/0003_admin_tools.sql`](supabase/migrations/0003_admin_tools.sql) (delete a cycle, audit entry when an admin sets a password)
+   4. [`supabase/migrations/0004_races.sql`](supabase/migrations/0004_races.sql) (races calendar, who rode, and the private `race-photos` storage bucket)
+   5. [`supabase/migrations/0005_race_distance.sql`](supabase/migrations/0005_race_distance.sql) (race distance, for season points)
+   6. [`supabase/migrations/0006_race_reminders.sql`](supabase/migrations/0006_race_reminders.sql) (entries closing date and push-notification reminders)
 3. **Authentication → Sign In / Providers**
    - Email: enabled.
    - **Allow new users to sign up: OFF** (members join by invite only).
